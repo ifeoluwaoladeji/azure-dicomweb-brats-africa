@@ -1,0 +1,11 @@
+services:
+  orthanc:
+    image: jodogne/orthanc:1.13.1
+    ports:
+      - "127.0.0.1:18042:8042"
+    volumes:
+      - ./orthanc.json:/etc/orthanc/orthanc.json:ro
+      - orthanc-lab-data:/var/lib/orthanc/db
+    command: ["/etc/orthanc/orthanc.json"]
+volumes:
+  orthanc-lab-data:
